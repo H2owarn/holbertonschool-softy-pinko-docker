@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./back-end
+      dockerfile: Dockerfile
+    image: softy-pinko:task4-backend
+    container_name: softy-pinko-task4-backend
+    ports:
+      - "5252:5252"
+
+  frontend:
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+    image: softy-pinko:task4-frontend
+    container_name: softy-pinko-task4-frontend
+    ports:
+      - "9000:9000"
+    depends_on:
+      - backend

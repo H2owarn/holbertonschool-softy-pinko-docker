@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./back-end
+      dockerfile: Dockerfile
+    image: softy-pinko:task5-backend
+    container_name: softy-pinko-task5-backend
+    expose:
+      - "5252"
+
+  frontend:
+    build:
+      context: ./front-end
+      dockerfile: Dockerfile
+    image: softy-pinko:task5-frontend
+    container_name: softy-pinko-task5-frontend
+    expose:
+      - "9000"
+    depends_on:
+      - backend
+
+  proxy:
+    build:
+      context: ./proxy
+      dockerfile: Dockerfile
+    image: softy-pinko:task5-proxy
+    container_name: softy-pinko-task5-proxy
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
